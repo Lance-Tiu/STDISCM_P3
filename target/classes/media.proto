@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package media;
+
+service MediaUpload {
+  rpc ReserveSlot(ReserveRequest) returns (ReserveReply);
+
+  rpc UploadVideo(stream UploadChunk) returns (UploadResponse);
+}
+
+message ReserveRequest {
+  string filename = 1;
+  int64 filesize = 2;
+  string producer_id = 3;
+}
+
+enum ReserveStatus {
+  ACCEPTED = 0;
+  FULL = 1;
+}
+
+message ReserveReply {
+  ReserveStatus status = 1;
+  string message = 2;
+}
+
+message UploadChunk {
+  bytes content = 1;
+  string filename = 2;
+  int64 offset = 3;
+  bool is_metadata = 4;
+}
+
+message UploadResponse {
+  bool ok = 1;
+  string saved_filename = 2;
+  bool duplicate = 3;
+  string message = 4;
+}

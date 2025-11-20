@@ -1,0 +1,37 @@
+P3 - Networked Producer and Consumer
+
+Group Members 
+- Tiu, Lance Wilem
+- 
+-
+-
+
+Requirements
+- Java JDK 17 or higher
+- Maven (could remove if too inconvenient)
+
+
+Setup
+
+1. Check if current version is correct
+
+commands 
+```````````````````
+java -version
+mvn -v
+```````````````````
+
+2. Clean build & compile project
+
+commands 
+```````````````````
+mvn clean
+mvn compile
+```````````````````
+
+Run ConsumerGUI
+
+commands (CMD)
+```````````````````
+mvn exec:java -Dexec.mainClass="ps3.media.ConsumerGUI"
+```````````````````
