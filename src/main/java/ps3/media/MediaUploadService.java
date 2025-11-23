@@ -18,7 +18,7 @@ import java.util.logging.Logger;
 public class MediaUploadService extends MediaUploadImplBase {
     private static final Logger logger = Logger.getLogger(MediaUploadService.class.getName());
     private final UploadManager manager;
-    private final VideoUploadModel model; // NEW: Reference to the shared model
+    private final VideoUploadModel model;
 
     // Constructor updated to accept the VideoUploadModel
     public MediaUploadService(UploadManager manager, VideoUploadModel model) {
@@ -107,8 +107,6 @@ public class MediaUploadService extends MediaUploadImplBase {
                     success = true;
                     manager.freeSlot(filename); 
                     
-                    // --- NEW: PHASE 3 INTEGRATION ---
-                    // Notify the shared model to update the GUI list
                     model.addUploadedVideo(filename);
                     
                     logger.info("Upload completed successfully for: " + filename);

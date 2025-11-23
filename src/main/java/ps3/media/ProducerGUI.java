@@ -31,12 +31,12 @@ import java.io.IOException;
 public class ProducerGUI extends Application {
     private static final Logger logger = Logger.getLogger(ProducerGUI.class.getName());
 
-    private TextField pInput = new TextField("5"); // Default to 5 workers 
-    private Button generateSelectorsButton = new Button("Set P and Generate Folder Selectors"); // NEW
+    private TextField pInput = new TextField("5");
+    private Button generateSelectorsButton = new Button("Set P and Generate Folder Selectors"); 
     private Button startUploadButton = new Button("Start Uploads");
     private Label statusLabel = new Label("Status: Ready. Set P and select directories.");
     private Label uploadSummaryLabel = new Label("Uploads: 0/0");
-    private VBox folderSelectionContainer = new VBox(5); // NEW: Container for dynamic folder selectors
+    private VBox folderSelectionContainer = new VBox(5); 
 
     private Producer producer;
     private Thread producerThread;
