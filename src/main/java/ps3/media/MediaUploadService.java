@@ -18,17 +18,18 @@ import java.util.logging.Logger;
 public class MediaUploadService extends MediaUploadImplBase {
     private static final Logger logger = Logger.getLogger(MediaUploadService.class.getName());
     private final UploadManager manager;
+    private final VideoUploadModel model; // NEW: Reference to the shared model
 
-    public MediaUploadService(UploadManager manager) {
+    // Constructor updated to accept the VideoUploadModel
+    public MediaUploadService(UploadManager manager, VideoUploadModel model) {
         this.manager = manager;
+        this.model = model;
     }
 
-    // 1. ReserveSlot RPC
+    // =========================================================================
+    // 1. ReserveSlot RPC (UNARY) - No change in logic
+    // =========================================================================
 
-    /**
-     * Implements the UNARY ReserveSlot RPC.
-     * Checks capacity and returns ACCEPTED or FULL status (Bonus 1).
-     */
     @Override
     public void reserveSlot(ReserveRequest request, StreamObserver<ReserveReply> responseObserver) {
         String filename = request.getFilename();
@@ -37,13 +38,13 @@ public class MediaUploadService extends MediaUploadImplBase {
         if (manager.tryReserveSlot(filename)) {
             logger.info("Slot reserved for: " + filename);
             reply = ReserveReply.newBuilder()
-                    .setStatus(ReserveStatus.ACCEPTED) // Slot accepted
+                    .setStatus(ReserveStatus.ACCEPTED)
                     .setMessage("Upload slot reserved.")
                     .build();
         } else {
             logger.warning("Queue FULL. Rejecting reservation for: " + filename);
             reply = ReserveReply.newBuilder()
-                    .setStatus(ReserveStatus.FULL) // Bonus 1: Queue full
+                    .setStatus(ReserveStatus.FULL)
                     .setMessage("Queue is full. Please try again later.")
                     .build();
         }
@@ -52,15 +53,12 @@ public class MediaUploadService extends MediaUploadImplBase {
         responseObserver.onCompleted();
     }
 
-    // 2. UploadVideo RPC (CLIENT STREAMING)
+    // =========================================================================
+    // 2. UploadVideo RPC (CLIENT STREAMING) - Model integration in onCompleted
+    // =========================================================================
 
-    /**
-     * Implements the CLIENT STREAMING UploadVideo RPC.
-     * The server receives a stream of chunks from the client.
-     */
     @Override
     public StreamObserver<UploadChunk> uploadVideo(StreamObserver<UploadResponse> responseObserver) {
-        // The server returns a StreamObserver that processes the chunks sent by the client.
         return new StreamObserver<UploadChunk>() {
             private String filename = null;
             private Path filePath = null;
@@ -70,14 +68,10 @@ public class MediaUploadService extends MediaUploadImplBase {
             @Override
             public void onNext(UploadChunk chunk) {
                 if (filename == null) {
-                    // First chunk initialization
                     filename = chunk.getFilename();
                     filePath = manager.getSavePath().resolve(filename);
                     try {
-                        // Use StandardOpenOption.CREATE to create the file and WRITE to write data.
                         Files.createDirectories(manager.getSavePath());
-                        // Note: For simplicity, we are writing in the order received. 
-                        // Real-world streaming might require RandomAccessFile for offset writes.
                         writer = Files.newOutputStream(filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE);
                         logger.info("Starting file stream for: " + filename);
                     } catch (IOException e) {
@@ -86,7 +80,6 @@ public class MediaUploadService extends MediaUploadImplBase {
                     }
                 }
                 
-                // Write the chunk content
                 try {
                     writer.write(chunk.getContent().toByteArray());
                 } catch (IOException e) {
@@ -97,7 +90,6 @@ public class MediaUploadService extends MediaUploadImplBase {
             @Override
             public void onError(Throwable t) {
                 logger.warning("Upload failed for " + filename + ": " + t.getMessage());
-                // Clean up: free the queue slot and close the file writer
                 manager.freeSlot(filename); 
                 try { if (writer != null) writer.close(); } catch (IOException ignore) {}
                 
@@ -110,21 +102,21 @@ public class MediaUploadService extends MediaUploadImplBase {
 
             @Override
             public void onCompleted() {
-                // Client has finished sending all chunks.
                 try {
                     if (writer != null) writer.close();
                     success = true;
-                    // Free the queue slot after successful upload
                     manager.freeSlot(filename); 
-                    // TODO: (PHASE 3 INTEGRATION) Notify the ConsumerGUI that the file is ready to display.
-
+                    
+                    // --- NEW: PHASE 3 INTEGRATION ---
+                    // Notify the shared model to update the GUI list
+                    model.addUploadedVideo(filename);
+                    
                     logger.info("Upload completed successfully for: " + filename);
                 } catch (IOException e) {
                     logger.severe("Error closing file writer for: " + filename + ": " + e.getMessage());
                     success = false;
                 }
 
-                // Send final response to the client (Producer)
                 UploadResponse response = UploadResponse.newBuilder()
                         .setOk(success)
                         .setSavedFilename(filename)
