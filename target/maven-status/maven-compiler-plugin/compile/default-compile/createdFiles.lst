@@ -1,7 +1,10 @@
 media\Media$ReserveRequest$Builder.class
+ps3\media\UploadManager.class
 media\MediaUploadGrpc.class
 ps3\media\Producer.class
+ps3\media\MediaUploadService$1.class
 media\Media$UploadResponse$1.class
+ps3\media\ProducerGUI.class
 media\Media$UploadResponse.class
 media\MediaUploadGrpc$AsyncService.class
 media\MediaUploadGrpc$MediaUploadStub.class
@@ -10,9 +13,11 @@ media\MediaUploadGrpc$3.class
 media\Media$ReserveRequestOrBuilder.class
 media\Media.class
 media\MediaUploadGrpc$MethodHandlers.class
+ps3\media\ConsumerGUI$VideoTile.class
 media\Media$ReserveRequest.class
 media\Media$ReserveReply$Builder.class
 media\MediaUploadGrpc$MediaUploadImplBase.class
+ps3\media\MediaUploadService.class
 media\Media$ReserveStatus.class
 media\Media$ReserveReply$1.class
 media\Media$UploadResponse$Builder.class
@@ -24,11 +29,14 @@ media\MediaUploadGrpc$2.class
 media\Media$UploadChunkOrBuilder.class
 ps3\media\ConsumerGUI.class
 media\MediaUploadGrpc$MediaUploadFileDescriptorSupplier.class
+ps3\media\VideoUploadModel.class
 media\MediaUploadGrpc$MediaUploadBlockingStub.class
 media\MediaUploadGrpc$MediaUploadFutureStub.class
+ps3\media\ProducerWorker$1.class
 media\Media$ReserveReplyOrBuilder.class
 media\Media$UploadChunk$Builder.class
 media\Media$ReserveReply.class
+ps3\media\ProducerWorker.class
 media\MediaUploadGrpc$MediaUploadMethodDescriptorSupplier.class
 ps3\media\Consumer.class
 media\MediaUploadGrpc$1.class
