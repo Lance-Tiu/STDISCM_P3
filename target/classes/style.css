@@ -1,0 +1,120 @@
+/* =========================================================
+   GLOBAL STYLING
+   ========================================================= */
+   .root {
+    -fx-font-family: "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    -fx-background-color: #f2f2f5;
+}
+
+/* General label styling */
+.label {
+    -fx-text-fill: #333;
+    -fx-font-size: 13px;
+}
+
+/* =========================================================
+   TEXTFIELDS
+   ========================================================= */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d0d0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 4 8;
+    -fx-font-size: 13px;
+}
+
+/* Disabled text field */
+.text-field:disabled {
+    -fx-opacity: 0.7;
+}
+
+/* Path display inside folder rows */
+.path-display {
+    -fx-font-size: 11px;
+    -fx-text-fill: #555;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.button {
+    -fx-background-radius: 8;
+    -fx-padding: 6 14;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-background-color: #2b7cff;
+    -fx-text-fill: white;
+}
+
+.button:hover {
+    -fx-background-color: #1f63cc;
+}
+
+/* Neutral "Select" button */
+.secondary-button {
+    -fx-background-color: #ececec;
+    -fx-text-fill: #333;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #dcdcdc;
+}
+
+/* Disabled button style */
+.button:disabled {
+    -fx-opacity: 0.6;
+    -fx-cursor: default;
+}
+
+/* =========================================================
+   CONFIG PANEL (outer card)
+   ========================================================= */
+.config-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #e0e0e0;
+    -fx-padding: 12 14;
+}
+
+/* =========================================================
+   SCROLLPANE
+   ========================================================= */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* =========================================================
+   FOLDER SELECTION ROWS
+   ========================================================= */
+.folder-row {
+    -fx-background-color: #fafafa;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10;
+    -fx-spacing: 10;
+}
+
+/* Make folder rows visually hoverable (optional) */
+.folder-row:hover {
+    -fx-background-color: #f0f0f0;
+}
+
+/* =========================================================
+   STATUS + SUMMARY LABELS
+   ========================================================= */
+#status-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #777;
+    -fx-padding: 4 0 0 0;
+}
+
+#upload-summary {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #333;
+}

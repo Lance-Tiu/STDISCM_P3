@@ -15,6 +15,9 @@
         <grpc.version>1.63.0</grpc.version>
         <protobuf.version>3.25.3</protobuf.version>
         <javafx.version>20.0.1</javafx.version>
+
+        <!-- default main class (used if no profile is chosen) -->
+        <javafx.mainClass>ps3.media.ProducerGUI</javafx.mainClass>
     </properties>
 
     <dependencies>
@@ -50,11 +53,11 @@
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
         </dependency>
-                <dependency>
+        <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-media</artifactId>
             <version>${javafx.version}</version>
-        </dependency>        
+        </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
@@ -77,9 +80,13 @@
                 <artifactId>protobuf-maven-plugin</artifactId>
                 <version>0.6.1</version>
                 <configuration>
-                    <protocArtifact>com.google.protobuf:protoc:${protobuf.version}:exe:${os.detected.classifier}</protocArtifact>
+                    <protocArtifact>
+                        com.google.protobuf:protoc:${protobuf.version}:exe:${os.detected.classifier}
+                    </protocArtifact>
                     <pluginId>grpc-java</pluginId>
-                    <pluginArtifact>io.grpc:protoc-gen-grpc-java:${grpc.version}:exe:${os.detected.classifier}</pluginArtifact>
+                    <pluginArtifact>
+                        io.grpc:protoc-gen-grpc-java:${grpc.version}:exe:${os.detected.classifier}
+                    </pluginArtifact>
                 </configuration>
                 <executions>
                     <execution>
@@ -100,7 +107,34 @@
                     <target>${maven.compiler.target}</target>
                 </configuration>
             </plugin>
+
+            <!-- JavaFX plugin uses a property for main class -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>${javafx.mainClass}</mainClass>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
-</project>
 
+    <!-- Profiles to switch between ConsumerGUI and ProducerGUI -->
+    <profiles>
+        <profile>
+            <id>consumer</id>
+            <properties>
+                <javafx.mainClass>ps3.media.ConsumerGUI</javafx.mainClass>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>producer</id>
+            <properties>
+                <javafx.mainClass>ps3.media.ProducerGUI</javafx.mainClass>
+            </properties>
+        </profile>
+    </profiles>
+
+</project>

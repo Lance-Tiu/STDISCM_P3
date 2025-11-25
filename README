@@ -35,3 +35,45 @@ commands (CMD)
 ```````````````````
 mvn exec:java -Dexec.mainClass="ps3.media.ConsumerGUI"
 ```````````````````
+
+How to Run ConsumerGUI and ProducerGUI
+
+▶️ Run ConsumerGUI (start this FIRST)
+
+```````````````````
+mvn javafx:run -Pconsumer
+
+```````````````````
+
+After launching:
+1. Enter C (Threads) → e.g., 2
+2. Enter Q (Queue Max) → e.g., 3
+3. Click "Start gRPC Server"
+4. Status should show:
+   Status: RUNNING (C=2, Q=3)
+
+---
+
+▶️ Run ProducerGUI (start this AFTER Consumer)
+
+```````````````````
+mvn javafx:run -Pproducer
+
+```````````````````
+After launching:
+1. Enter P (Workers) → e.g., 5
+2. Click "Set P and Generate Folder Selectors"
+3. Select folders (recommended: ~10 videos per folder)
+4. Click "Start Uploads"
+
+Upload progress will update automatically.
+
+---
+
+▶️ Optional: Run Default GUI
+
+```````````````````
+mvn javafx:run
+
+```````````````````
+This runs the default ProducerGUI
